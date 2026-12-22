@@ -1,0 +1,5 @@
+.git
+**/target
+examples
+src
+docs

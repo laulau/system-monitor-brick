@@ -1,0 +1,19 @@
+id: laulau:system_monitor
+version: 1.0.0
+name: System Monitor
+description: "Live system metrics of the board: per-core CPU, memory, temperatures, GPU, NPU, network, disks, processes and firmware versions."
+author: l.khiati
+author_handle: laulau
+brick_repo: https://github.com/laulau/system-monitor-brick
+license: MPL-2.0
+
+category: miscellaneous
+min_app_cli: 0.15.0
+supported_boards: [unoq, ventunoq]
+variables:
+  - name: SYSMON_INTERVAL
+    description: Seconds between two samples, from 0.5 to 86400
+    default_value: "5"
+  - name: SYSMON_TOP
+    description: Number of processes listed, those that use the most CPU
+    default_value: "8"

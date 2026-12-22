@@ -1,0 +1,10 @@
+name: System Dashboard
+icon: 📊
+description: Live and historical view of the board - per-core CPU, memory, temperatures, GPU, NPU, network, disks, processes, kernel and firmware versions.
+ports:
+  - 7001
+bricks:
+  - laulau:system_monitor:
+      version: 1.0.0
+  - arduino:dbstorage_tsstore
+  - arduino:web_ui

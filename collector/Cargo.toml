@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 l.khiati
+#
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+name = "sysmon-collector"
+version = "2.1.0"
+edition = "2021"
+# Cargo.lock is version 4 (cargo 1.78+); the dependencies need 1.71.
+rust-version = "1.78"
+description = "System metrics collector (CPU, RAM, network, disk, GPU, NPU, firmware) for Arduino UNO Q / VENTUNO Q"
+license = "MPL-2.0"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# The program is I/O bound: "z" + abort is 10 % smaller than "s" + unwind with the same CPU
+# time per sample. A panic ends the process, and Docker restarts the container.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

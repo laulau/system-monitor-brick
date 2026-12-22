@@ -1,0 +1,36 @@
+# The collector reads /proc and /sys and writes one JSON file. Its image is built from collector/
+# by .github/workflows/build-image.yml, which prints the image line with its digest.
+services:
+  sysmon-collector:
+    image: ghcr.io/laulau/sysmon-collector:1.0.0
+    command:
+      - --host-view
+      - --interval
+      - "${SYSMON_INTERVAL:-5}"
+      - --top
+      - "${SYSMON_TOP:-8}"
+      - --out
+      - /out/metrics.json
+    # The processes and the network interfaces of the board, not those of the container.
+    pid: host
+    network_mode: host
+    # It only reads: no root (the app user is set by App Lab), no capability, no port, no device.
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # The default profile hides which processes use the GPU and the NPU, even those of the app user.
+      - apparmor=unconfined
+    volumes:
+      - "${APP_HOME:-.}/data/sysmon:/out"
+      - /etc/os-release:/etc/os-release:ro
+      # Docker hides /sys/firmware from the containers
+      - /sys/firmware/devicetree/base/model:/run/device-model:ro
+      - /sys/firmware/devicetree/base/compatible:/run/device-compatible:ro
+    restart: on-failure
+    logging:
+      driver: json-file
+      options:
+        max-size: 1m
+        max-file: "1"
