@@ -63,6 +63,6 @@ cd collector && cargo test
 
 ## License
 
-[MPL-2.0](LICENSE). The dashboard example derives from the *System Resources Logger* example of [arduino/app-bricks-examples](https://github.com/arduino/app-bricks-examples) (MPL-2.0). It includes [Chart.js](https://www.chartjs.org) and the [Socket.IO](https://socket.io) client (MIT), and the Open Sans and Roboto Mono fonts (OFL-1.1).
+[MPL-2.0](LICENSE). The dashboard example derives from the *System Resources Logger* example of [arduino/app-bricks-examples](https://github.com/arduino/app-bricks-examples) (MPL-2.0). It includes [Chart.js](https://www.chartjs.org) and the [Socket.IO](https://socket.io) client (MIT), and the Open Sans and Roboto Mono fonts (OFL-1.1). See the [third-party notices](examples/system_dashboard/THIRD-PARTY-NOTICES.md).
 
 This project is not made, endorsed or supported by Arduino.

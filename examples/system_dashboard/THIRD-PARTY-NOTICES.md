@@ -1,13 +1,13 @@
 # Third-party notices
 
-The code of this repository is under the [Mozilla Public License 2.0](LICENSE). The example dashboard also includes these files, under their own licenses:
+The code of this example is under the Mozilla Public License 2.0. It also includes these files, under their own licenses:
 
-| Files in `examples/system_dashboard/assets/` | Project | License |
+| Files in `assets/` | Project | License |
 | --- | --- | --- |
 | `libs/chart.umd.min.js` | [Chart.js](https://www.chartjs.org) 4.6.1, (c) 2026 Chart.js Contributors | MIT |
 | `libs/socket.io.min.js` | [Socket.IO](https://socket.io) 4.8.1, (c) 2014-2024 Guillermo Rauch | MIT |
-| `fonts/Open Sans/` | Open Sans | [SIL Open Font License](examples/system_dashboard/assets/fonts/Open%20Sans/OFL.txt) |
-| `fonts/Roboto/` | Roboto Mono | [SIL Open Font License](examples/system_dashboard/assets/fonts/Roboto/OFL.txt) |
+| `fonts/Open Sans/` | Open Sans | [SIL Open Font License](assets/fonts/Open%20Sans/OFL.txt) |
+| `fonts/Roboto/` | Roboto Mono | [SIL Open Font License](assets/fonts/Roboto/OFL.txt) |
 
 ## MIT License
 

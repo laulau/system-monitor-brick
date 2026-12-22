@@ -2,7 +2,7 @@
 # by .github/workflows/build-image.yml, which prints the image line with its digest.
 services:
   sysmon-collector:
-    image: ghcr.io/laulau/sysmon-collector:1.0.0
+    image: ghcr.io/laulau/sysmon-collector:1.0.0@sha256:a803902ed02efbaf18b52f58b3a6ca2215483ae1f1ad3300a8edff90c39064be
     command:
       - --host-view
       - --interval
